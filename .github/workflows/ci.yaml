@@ -2,11 +2,11 @@ name: Continuous Integration
 
 on:
   push:
-    branches: [master, develop, staging]
+    branches: [main, develop, staging]
     tags:
       - 'v*'
   pull_request:
-    branches: [master, develop]
+    branches: [main, develop]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
