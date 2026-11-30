@@ -4,7 +4,10 @@ export function fetchPolygon(url: string): Promise<Polygon | MultiPolygon | unde
   return fetch(url)
     .then(async (r) => {
       if (r.ok) {
-        return await r.json() as Polygon | MultiPolygon
+        const json = await r.json()
+        if (json?.type === 'Polygon' || json?.type === 'MultiPolygon') {
+          return json as Polygon | MultiPolygon
+        }
       }
       return undefined
     })
