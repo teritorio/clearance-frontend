@@ -232,7 +232,7 @@ const atomUrl = computed(() => `${config.public.api}/projects/${projectSlug}/cha
 // Set page title dynamically
 const pageTitle = computed(() => {
   const projectName = data.value?.project ? useI18nHash(data.value.project.title) : projectSlug
-  return t('page.review.title', { project: projectName })
+  return t('page.review.documentTitle', { project: projectName })
 })
 
 useHead({

@@ -23,7 +23,7 @@ export default {
   },
   page: {
     index: {
-      title: 'Projets | Clearance',
+      documentTitle: 'Projets | Clearance',
       myProjects: 'Mes projets',
       publicProjects: 'Projets publics',
       uninitializedProjects: 'Projets non initialisés',
@@ -34,10 +34,10 @@ export default {
       resetFilters: 'Réinitialiser',
     },
     review: {
-      title: 'Révision — {project} | Clearance',
+      documentTitle: 'Révision — {project} | Clearance',
     },
     settings: {
-      title: 'Paramètres — {project} | Clearance',
+      documentTitle: 'Paramètres — {project} | Clearance',
     },
   },
   logs: {
