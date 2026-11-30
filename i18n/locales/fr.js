@@ -29,9 +29,14 @@ export default {
       empty: 'Aucun projet',
       noResults: 'Aucun résultat pour votre recherche',
       resetSearch: 'Effacer la recherche',
+      clearSearch: 'Effacer la recherche',
       search: 'Rechercher un projet…',
       resetFilters: 'Réinitialiser',
     },
+  },
+  a11y: {
+    changeLanguage: 'Changer de langue',
+    currentLanguage: 'Langue actuelle : {lang}',
   },
   logs: {
     rapprochements_count: '{n} rapprochements',

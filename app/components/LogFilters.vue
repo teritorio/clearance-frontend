@@ -109,6 +109,7 @@ const hasActiveFilters = computed(() => Object.keys(filters.value ?? {}).length 
       size="default"
       class="filter-select" :class="[{ 'is-active': selectedAction !== null }]"
       :placeholder="$t('logs.filterAction')"
+      :aria-label="$t('logs.filterAction')"
     >
       <template #prefix>
         ⚡
@@ -131,6 +132,7 @@ const hasActiveFilters = computed(() => Object.keys(filters.value ?? {}).length 
       size="default"
       class="filter-select" :class="[{ 'is-active': selectedUserGroup !== null }]"
       :placeholder="$t('logs.filterUserGroups')"
+      :aria-label="$t('logs.filterUserGroups')"
     >
       <template #prefix>
         🗺️
@@ -153,6 +155,7 @@ const hasActiveFilters = computed(() => Object.keys(filters.value ?? {}).length 
       size="default"
       class="filter-select" :class="[{ 'is-active': selectedSelector !== null }]"
       :placeholder="$t('logs.filterSelectors')"
+      :aria-label="$t('logs.filterSelectors')"
     >
       <template #prefix>
         🏷️
@@ -176,6 +179,7 @@ const hasActiveFilters = computed(() => Object.keys(filters.value ?? {}).length 
       class="filter-select" :class="[{ 'is-active': selectedUser !== null }]"
       filterable
       :placeholder="$t('logs.filterUsers')"
+      :aria-label="$t('logs.filterUsers')"
     >
       <template #prefix>
         👤
@@ -198,6 +202,7 @@ const hasActiveFilters = computed(() => Object.keys(filters.value ?? {}).length 
       size="default"
       class="filter-select" :class="[{ 'is-active': selectedDate !== null }]"
       :placeholder="$t('logs.filterDates')"
+      :aria-label="$t('logs.filterDates')"
     >
       <template #prefix>
         📅

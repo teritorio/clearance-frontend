@@ -94,16 +94,17 @@ function tagFilterStyle(tag: string, checked: boolean) {
             class="search-input"
           >
             <template #suffix>
-              <el-icon
+              <button
                 v-if="searchQuery"
-                tabindex="0"
+                type="button"
                 class="search-clear"
+                :aria-label="$t('page.index.clearSearch')"
                 @click="searchQuery = ''"
-                @keydown.enter="searchQuery = ''"
-                @keydown.space.prevent="searchQuery = ''"
               >
-                <CircleClose />
-              </el-icon>
+                <el-icon aria-hidden="true">
+                  <CircleClose />
+                </el-icon>
+              </button>
             </template>
           </el-input>
           <div v-if="allTags.length" class="tag-filters">
@@ -261,9 +262,16 @@ function tagFilterStyle(tag: string, checked: boolean) {
 }
 
 .search-input :deep(.search-clear) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-size: 1.4rem;
   color: var(--el-text-color-placeholder);
   cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
 }
 
 .search-input :deep(.search-clear:hover),
