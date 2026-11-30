@@ -32,6 +32,7 @@ export default {
       clearSearch: 'Effacer la recherche',
       search: 'Rechercher un projet…',
       resetFilters: 'Réinitialiser',
+      projectsFound: '{n} projet trouvé | {n} projets trouvés',
     },
   },
   a11y: {
