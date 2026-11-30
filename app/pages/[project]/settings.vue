@@ -87,9 +87,15 @@ const lastUpdateTitle = computed(() => {
     <div v-else class="context-bar-placeholder" />
     <el-tabs class="settings-tabs">
       <el-tab-pane :label="$t('validators.tabProject')">
+        <h2 class="sr-only">
+          {{ $t('validators.tabProject') }}
+        </h2>
         <ProjectInfo v-if="projectDetails" :project="projectDetails" />
       </el-tab-pane>
       <el-tab-pane :label="$t('validators.tabValidators')">
+        <h2 class="sr-only">
+          {{ $t('validators.tabValidators') }}
+        </h2>
         <Validators v-if="validators" :validators="validators" />
       </el-tab-pane>
     </el-tabs>
@@ -113,18 +119,5 @@ const lastUpdateTitle = computed(() => {
 
 :deep(.el-tabs__content) {
   padding: 0 1.25rem;
-}
-
-/* Visually hidden but accessible to screen readers */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
 </style>

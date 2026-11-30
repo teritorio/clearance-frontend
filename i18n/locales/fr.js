@@ -33,7 +33,7 @@ export default {
       search: 'Rechercher un projet…',
       resetFilters: 'Réinitialiser',
     },
-    review: {
+    changes_logs: {
       heading: 'Révision',
     },
     settings: {
