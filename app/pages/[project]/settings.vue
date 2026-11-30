@@ -75,7 +75,7 @@ const lastUpdateTitle = computed(() => {
 <template>
   <el-main class="settings-page">
     <h1 class="sr-only">
-      {{ $t('page.settings.title') }} — {{ projectDetails ? useI18nHash(projectDetails.title) : projectSlug }}
+      {{ $t('page.settings.heading') }} — {{ projectDetails ? useI18nHash(projectDetails.title) : projectSlug }}
     </h1>
     <project-context-bar
       v-if="projectDetails"

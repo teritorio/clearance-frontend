@@ -82,7 +82,7 @@ function tagFilterStyle(tag: string, checked: boolean) {
 <template>
   <el-main>
     <h1 class="sr-only">
-      {{ $t('page.index.title') }}
+      {{ $t('page.index.heading') }}
     </h1>
     <el-container direction="vertical">
       <div :class="initializedProjects.length ? 'hero' : 'search-bar'">
