@@ -31,6 +31,7 @@ export default {
       resetSearch: 'Clear search',
       search: 'Search a project…',
       resetFilters: 'Reset',
+      projectsFound: '{n} project found | {n} projects found',
     },
   },
   logs: {

@@ -31,6 +31,7 @@ export default {
       resetSearch: 'Limpiar búsqueda',
       search: 'Buscar un proyecto…',
       resetFilters: 'Restablecer',
+      projectsFound: '{n} proyecto encontrado | {n} proyectos encontrados',
     },
   },
   logs: {
