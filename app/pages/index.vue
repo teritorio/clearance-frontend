@@ -88,6 +88,9 @@ function tagFilterStyle(tag: string, checked: boolean) {
 
 <template>
   <el-main>
+    <h1 class="sr-only">
+      {{ $t('page.index.heading') }}
+    </h1>
     <el-container direction="vertical">
       <div :class="initializedProjects.length ? 'hero' : 'search-bar'">
         <LazyProjectsOverviewMap v-if="initializedProjects.length" :projects="initializedProjects" />

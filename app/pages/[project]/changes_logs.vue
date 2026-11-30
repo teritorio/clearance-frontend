@@ -374,6 +374,9 @@ function getGroupChangesets(loCha: ClearanceLoChaData, groupIndex: number) {
 
 <template>
   <el-main>
+    <h1 class="sr-only">
+      {{ $t('page.changes_logs.heading') }} — {{ data?.project ? useI18nHash(data.project.title) : projectSlug }}
+    </h1>
     <el-alert v-if="status === 'idle' && !data" :title="$t('logs.no_data')" type="warning" />
     <project-context-bar
       v-if="data"

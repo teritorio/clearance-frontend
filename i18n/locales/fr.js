@@ -24,6 +24,7 @@ export default {
   page: {
     index: {
       documentTitle: 'Projets | Clearance',
+      heading: 'Projets',
       myProjects: 'Mes projets',
       publicProjects: 'Projets publics',
       uninitializedProjects: 'Projets non initialisés',
@@ -38,8 +39,12 @@ export default {
     review: {
       documentTitle: 'Révision — {project} | Clearance',
     },
+    changes_logs: {
+      heading: 'Révision',
+    },
     settings: {
       documentTitle: 'Paramètres — {project} | Clearance',
+      heading: 'Paramètres',
     },
   },
   a11y: {
