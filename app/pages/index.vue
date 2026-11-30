@@ -81,6 +81,9 @@ function tagFilterStyle(tag: string, checked: boolean) {
 
 <template>
   <el-main>
+    <h1 class="sr-only">
+      {{ $t('page.index.title') }}
+    </h1>
     <el-container direction="vertical">
       <div :class="initializedProjects.length ? 'hero' : 'search-bar'">
         <LazyProjectsOverviewMap v-if="initializedProjects.length" :projects="initializedProjects" />
@@ -372,5 +375,18 @@ function tagFilterStyle(tag: string, checked: boolean) {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Visually hidden but accessible to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 </style>

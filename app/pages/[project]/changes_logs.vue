@@ -367,6 +367,9 @@ function getGroupChangesets(loCha: ClearanceLoChaData, groupIndex: number) {
 
 <template>
   <el-main>
+    <h1 class="sr-only">
+      {{ $t('page.review.title') }} — {{ data?.project ? useI18nHash(data.project.title) : projectSlug }}
+    </h1>
     <el-alert v-if="status === 'idle' && !data" :title="$t('logs.no_data')" type="warning" />
     <project-context-bar
       v-if="data"
@@ -651,5 +654,18 @@ function getGroupChangesets(loCha: ClearanceLoChaData, groupIndex: number) {
   border-radius: 4px;
   padding: 0.5rem;
   border-top: none;
+}
+
+/* Visually hidden but accessible to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 </style>

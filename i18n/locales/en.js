@@ -23,6 +23,7 @@ export default {
   },
   page: {
     index: {
+      title: 'Projects',
       myProjects: 'My projects',
       publicProjects: 'Public projects',
       uninitializedProjects: 'Uninitialized projects',
@@ -31,6 +32,12 @@ export default {
       resetSearch: 'Clear search',
       search: 'Search a project…',
       resetFilters: 'Reset',
+    },
+    review: {
+      title: 'Review',
+    },
+    settings: {
+      title: 'Settings',
     },
   },
   logs: {
