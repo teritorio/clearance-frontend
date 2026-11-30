@@ -76,6 +76,7 @@ onMounted(() => {
     }
     updateCoopGestureLocale()
     map.addControl(new FullscreenControl())
+    mapLoaded.value = true
 
     polygonsPromise.then((projectData) => {
       if (!map) {
@@ -89,7 +90,6 @@ onMounted(() => {
         m.resize()
         m.fitBounds(new LngLatBounds(bbox(geojson) as [number, number, number, number]), { maxZoom: 8, padding: 50, animate: false })
       }
-      mapLoaded.value = true
 
       m.addSource('projects', { type: 'geojson', data: geojson })
       m.addLayer({
@@ -148,6 +148,8 @@ onMounted(() => {
           router.push(`/${projectId}/changes_logs`)
         }
       })
+    }).catch(() => {
+      // polygon fetches failed, map is already visible
     })
   })
 })

@@ -78,6 +78,11 @@ onMounted(async () => {
 
   const mapLoadPromise = new Promise<void>((resolve) => map!.once('load', resolve))
 
+  // Show the map as soon as the style loads, without waiting for polygon fetches
+  mapLoadPromise.then(() => {
+    mapLoaded.value = true
+  }).catch(() => {})
+
   Promise.all([mapLoadPromise, polygonsPromise]).then(([, allPolygons]) => {
     if (!map) {
       return
@@ -91,8 +96,6 @@ onMounted(async () => {
       map.resize()
       map.fitBounds(new LngLatBounds(bbox(geojson) as [number, number, number, number]), { maxZoom: 20, padding: 50, animate: false })
     }
-
-    mapLoaded.value = true
 
     map.addSource('geojson', { type: 'geojson', data: geojson })
     map.addLayer({
@@ -115,6 +118,8 @@ onMounted(async () => {
         'line-width': 2,
       },
     } as LineLayerSpecification)
+  }).catch(() => {
+    // polygon fetches failed, map is already visible
   })
 })
 
