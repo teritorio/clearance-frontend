@@ -23,6 +23,7 @@ export default {
   },
   page: {
     index: {
+      title: 'Projects | Clearance',
       myProjects: 'My projects',
       publicProjects: 'Public projects',
       uninitializedProjects: 'Uninitialized projects',
@@ -31,6 +32,12 @@ export default {
       resetSearch: 'Clear search',
       search: 'Search a project…',
       resetFilters: 'Reset',
+    },
+    review: {
+      title: 'Review — {project} | Clearance',
+    },
+    settings: {
+      title: 'Settings — {project} | Clearance',
     },
   },
   logs: {
