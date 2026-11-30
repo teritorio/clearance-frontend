@@ -386,7 +386,7 @@ function getGroupChangesets(loCha: ClearanceLoChaData, groupIndex: number) {
           />
           <log-filters :lo-chas="data.loChas" />
           <el-button text size="small" @click="showOverview = !showOverview">
-            {{ $t('logs.overview') }}<el-icon class="el-icon--right">
+            {{ $t('logs.overview') }}<el-icon class="el-icon--right" aria-hidden="true">
               <ArrowUp v-if="showOverview" /><ArrowDown v-else />
             </el-icon>
           </el-button>
