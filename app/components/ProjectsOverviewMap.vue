@@ -4,6 +4,7 @@ import type { CircleLayerSpecification, FillLayerSpecification, LineLayerSpecifi
 import type { InitializedProject } from '~/libs/types'
 import bbox from '@turf/bbox'
 import { FullscreenControl, LngLatBounds, Map } from 'maplibre-gl'
+import { fetchPolygon } from '~/libs/fetchPolygon'
 
 const props = defineProps<{
   projects: InitializedProject[]
@@ -42,14 +43,9 @@ onMounted(() => {
 
       return Promise.all(
         polygonUrls.map((url) =>
-          fetch(url)
-            .then(async (r) => {
-              if (r.ok) {
-                return { geometry: await r.json() as Polygon | MultiPolygon, ok: true as const }
-              }
-              return { ok: false as const }
-            })
-            .catch(() => ({ ok: false as const })),
+          fetchPolygon(url).then((geometry) =>
+            geometry ? { geometry, ok: true as const } : { ok: false as const },
+          ),
         ),
       ).then((results) => {
         const features: Feature<Polygon | MultiPolygon>[] = results
