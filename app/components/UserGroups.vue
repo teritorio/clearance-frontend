@@ -7,6 +7,7 @@ import type {
 import type { UserGroup } from '~/libs/types'
 import bbox from '@turf/bbox'
 import {
+  FullscreenControl,
   LngLatBounds,
   Map,
 } from 'maplibre-gl'
@@ -74,7 +75,10 @@ onMounted(async () => {
     zoom: 1,
   })
 
-  map.once('load', updateCoopGestureLocale)
+  map.once('load', () => {
+    updateCoopGestureLocale()
+    map!.addControl(new FullscreenControl())
+  })
 
   const mapLoadPromise = new Promise<void>((resolve) => map!.once('load', resolve))
 
