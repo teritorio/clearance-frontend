@@ -70,6 +70,16 @@ const lastUpdateTitle = computed(() => {
   }
   return dayjs(dateStr).locale(locale.value).fromNow()
 })
+
+// Set page title dynamically
+const pageTitle = computed(() => {
+  const projectName = projectDetails.value ? useI18nHash(projectDetails.value.title) : projectSlug
+  return t('page.settings.documentTitle', { project: projectName })
+})
+
+useHead({
+  title: pageTitle,
+})
 </script>
 
 <template>

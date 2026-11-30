@@ -25,7 +25,12 @@ const otherProjects = computed<InitializedProject[]>(() =>
 
 const searchQuery = ref('')
 const selectedTags = ref<string[]>([])
-const { locale } = useI18n()
+const { locale, t } = useI18n()
+
+// Set page title
+useHead({
+  title: t('page.index.documentTitle'),
+})
 
 const allTags = computed(() => {
   const tags = new Set<string>()
