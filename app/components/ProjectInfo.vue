@@ -20,24 +20,32 @@ const userGroups = computed(() => Object.values(props.project.user_groups))
     <div class="info-section">
       <ul class="link-list">
         <li>
-          <el-icon><Link /></el-icon>
+          <el-icon aria-hidden="true">
+            <Link />
+          </el-icon>
           <span class="link-label">{{ $t('project.overpassUrl') }}</span>
           <a :href="overpassUrl">{{ overpassUrl }}</a>
         </li>
         <li>
-          <el-icon><Link /></el-icon>
+          <el-icon aria-hidden="true">
+            <Link />
+          </el-icon>
           <span class="link-label">{{ $t('project.extract') }}</span>
           <a :href="`${config.public.api}/${project.id}/export/${project.id}.osm.pbf`">
             {{ `${project.id}.osm.pbf` }}
           </a>
         </li>
         <li>
-          <el-icon><Link /></el-icon>
+          <el-icon aria-hidden="true">
+            <Link />
+          </el-icon>
           <span class="link-label">{{ $t('project.diff') }}</span>
           <a :href="`${config.public.api}/${project.id}/export/update/`">{{ `${config.public.api}/${project.id}/export/update/` }}</a>
         </li>
         <li>
-          <el-icon><Link /></el-icon>
+          <el-icon aria-hidden="true">
+            <Link />
+          </el-icon>
           <a :href="atomUrl" target="_blank" rel="noopener noreferrer">{{ $t('atomFeed') }}</a>
         </li>
       </ul>

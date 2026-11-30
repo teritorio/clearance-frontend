@@ -10,7 +10,7 @@ async function changeLocale(code: string) {
 <template>
   <el-header height="68px">
     <nuxt-link to="/" :title="$t('app.back')" class="brand">
-      <img src="/favicon.svg" />
+      <img src="/favicon.svg" alt="" aria-hidden="true" />
       <span class="brand-name">Clearance</span>
     </nuxt-link>
     <div>

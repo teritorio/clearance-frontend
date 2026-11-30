@@ -35,21 +35,21 @@ const isValidatorsPage = computed(() => route.path.endsWith('/settings'))
     </div>
     <div class="context-stats">
       <span v-if="lastUpdateCompact" class="stat stat-time" :title="lastUpdateTitle">
-        <el-icon><Clock /></el-icon>{{ lastUpdateCompact }}
+        <el-icon aria-hidden="true"><Clock /></el-icon>{{ lastUpdateCompact }}
       </span>
       <span v-if="project.to_be_validated" class="stat stat-pending" :title="$t('project.toBeValidated')">
-        <el-icon><CircleCheck /></el-icon>{{ project.to_be_validated }}
+        <el-icon aria-hidden="true"><CircleCheck /></el-icon>{{ project.to_be_validated }}
       </span>
       <nuxt-link v-if="isValidatorsPage" :to="`/${projectSlug}/changes_logs`" class="details-link">
         <el-button text type="primary">
-          {{ $t('project.details') }}<el-icon class="el-icon--right">
+          {{ $t('project.details') }}<el-icon class="el-icon--right" aria-hidden="true">
             <ArrowRight />
           </el-icon>
         </el-button>
       </nuxt-link>
       <nuxt-link v-else :to="`/${projectSlug}/settings`" class="details-link">
         <el-button text type="primary">
-          {{ $t('project.settings') }}<el-icon class="el-icon--right">
+          {{ $t('project.settings') }}<el-icon class="el-icon--right" aria-hidden="true">
             <Setting />
           </el-icon>
         </el-button>
