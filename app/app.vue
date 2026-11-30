@@ -98,7 +98,7 @@ body {
 /* a11y: Ensure visible focus indicators on all interactive elements */
 /* Uses focus-visible to show focus only on keyboard navigation, not mouse clicks */
 :focus-visible {
-  outline: 2px solid var(--el-color-primary);
+  outline: 2px solid var(--el-color-primary-dark-2);
   outline-offset: 2px;
 }
 
@@ -113,26 +113,26 @@ body {
 .el-select .el-select__wrapper:focus-within,
 .el-link:focus-visible,
 .el-check-tag:focus-visible {
-  outline: 2px solid var(--el-color-primary);
+  outline: 2px solid var(--el-color-primary-dark-2);
   outline-offset: 2px;
 }
 
 /* Input wrapper needs special handling since focus is on the inner element */
 .el-input.is-focus .el-input__wrapper,
 .el-select.is-focus .el-select__wrapper {
-  box-shadow: 0 0 0 2px var(--el-color-primary) !important;
+  box-shadow: 0 0 0 2px var(--el-color-primary-dark-2) !important;
 }
 
 /* Links and anchors */
 a:focus-visible {
-  outline: 2px solid var(--el-color-primary);
+  outline: 2px solid var(--el-color-primary-dark-2);
   outline-offset: 2px;
   border-radius: 2px;
 }
 
 /* Map controls from MapLibre */
 .maplibregl-ctrl button:focus-visible {
-  outline: 2px solid var(--el-color-primary);
+  outline: 2px solid var(--el-color-primary-dark-2);
   outline-offset: 2px;
 }
 </style>

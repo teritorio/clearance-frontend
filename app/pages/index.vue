@@ -264,7 +264,6 @@ function tagFilterStyle(tag: string, checked: boolean) {
   font-size: 1.4rem;
   color: var(--el-text-color-placeholder);
   cursor: pointer;
-  outline: none;
 }
 
 .search-input :deep(.search-clear:hover),
