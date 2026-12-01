@@ -73,7 +73,10 @@ const lastUpdateTitle = computed(() => {
 
 // Set page title dynamically
 const pageTitle = computed(() => {
-  const projectName = projectDetails.value ? useI18nHash(projectDetails.value.title) : projectSlug
+  const title = projectDetails.value?.title
+  const projectName = title
+    ? (title[locale.value] || title.en || Object.values(title).find((v) => !!v) || projectSlug)
+    : projectSlug
   return t('page.settings.documentTitle', { project: projectName })
 })
 
