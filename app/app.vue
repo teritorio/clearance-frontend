@@ -1,4 +1,8 @@
 <script setup lang="ts">
+useHead({
+  titleTemplate: (title) => title ? `${title} | Clearance` : 'Clearance',
+})
+
 const admin = useAdmin()
 const projects = useProjects()
 

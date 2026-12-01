@@ -21,7 +21,6 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'Clearance',
       htmlAttrs: {
         lang: 'en',
       },

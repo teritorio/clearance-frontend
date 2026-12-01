@@ -29,7 +29,7 @@ const { locale, t } = useI18n()
 
 // Set page title
 useHead({
-  title: t('page.index.documentTitle'),
+  title: t('page.index.heading'),
 })
 
 const allTags = computed(() => {

@@ -23,7 +23,6 @@ export default {
   },
   page: {
     index: {
-      documentTitle: 'Proyectos | Clearance',
       heading: 'Proyectos',
       myProjects: 'Mis proyectos',
       publicProjects: 'Proyectos públicos',
@@ -37,13 +36,13 @@ export default {
       projectsFound: '{n} proyecto encontrado | {n} proyectos encontrados',
     },
     review: {
-      documentTitle: 'Revisión — {project} | Clearance',
+      documentTitle: 'Revisión — {project}',
     },
     changes_logs: {
       heading: 'Revisión',
     },
     settings: {
-      documentTitle: 'Configuración — {project} | Clearance',
+      documentTitle: 'Configuración — {project}',
       heading: 'Configuración',
     },
   },
