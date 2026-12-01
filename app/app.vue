@@ -1,4 +1,8 @@
 <script setup lang="ts">
+useHead({
+  titleTemplate: (title) => title ? `${title} | Clearance` : 'Clearance',
+})
+
 const admin = useAdmin()
 const projects = useProjects()
 
@@ -94,4 +98,45 @@ body {
 .el-tag--danger  { --el-tag-text-color: #b42318; }
 .el-tag--warning { --el-tag-text-color: #8a5a00; }
 .el-tag--info    { --el-tag-text-color: #606266; }
+
+/* a11y: Ensure visible focus indicators on all interactive elements */
+/* Uses focus-visible to show focus only on keyboard navigation, not mouse clicks */
+:focus-visible {
+  outline: 2px solid #b45309;
+  outline-offset: 2px;
+}
+
+/* Remove default browser outlines only when our custom outline is applied */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Ensure Element Plus components have visible focus states */
+.el-button:focus-visible,
+.el-input__wrapper:focus-within,
+.el-select .el-select__wrapper:focus-within,
+.el-link:focus-visible,
+.el-check-tag:focus-visible {
+  outline: 2px solid #b45309;
+  outline-offset: 2px;
+}
+
+/* Input wrapper needs special handling since focus is on the inner element */
+.el-input.is-focus .el-input__wrapper,
+.el-select.is-focus .el-select__wrapper {
+  box-shadow: 0 0 0 2px #b45309 !important;
+}
+
+/* Links and anchors */
+a:focus-visible {
+  outline: 2px solid #b45309;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Map controls from MapLibre */
+.maplibregl-ctrl button:focus-visible {
+  outline: 2px solid #b45309;
+  outline-offset: 2px;
+}
 </style>

@@ -10,17 +10,21 @@ async function changeLocale(code: string) {
 <template>
   <el-header height="68px">
     <nuxt-link to="/" :title="$t('app.back')" class="brand">
-      <img src="/favicon.svg" />
+      <img src="/favicon.svg" alt="" aria-hidden="true" />
       <span class="brand-name">Clearance</span>
     </nuxt-link>
     <div>
       <el-dropdown trigger="click" @command="changeLocale">
-        <span class="lang-trigger">
+        <button
+          type="button"
+          class="lang-trigger"
+          :aria-label="$t('a11y.currentLanguage', { lang: locales.find(l => l.code === locale)?.name ?? locale })"
+        >
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" />
           </svg>
-          {{ locale.toUpperCase() }}
-        </span>
+          <span aria-hidden="true">{{ locale.toUpperCase() }}</span>
+        </button>
         <template #dropdown>
           <el-dropdown-menu>
             <el-dropdown-item
@@ -73,10 +77,17 @@ img {
   padding: 4px 6px;
   border-radius: 6px;
   transition: background 0.15s;
+  background: none;
+  border: none;
 }
 
 .lang-trigger:hover {
   background: var(--el-fill-color-light);
+}
+
+.lang-trigger:focus {
+  outline: 2px solid var(--el-color-primary);
+  outline-offset: 2px;
 }
 
 .brand {

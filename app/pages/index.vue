@@ -25,7 +25,12 @@ const otherProjects = computed<InitializedProject[]>(() =>
 
 const searchQuery = ref('')
 const selectedTags = ref<string[]>([])
-const { locale } = useI18n()
+const { locale, t } = useI18n()
+
+// Set page title
+useHead({
+  title: t('page.index.heading'),
+})
 
 const allTags = computed(() => {
   const tags = new Set<string>()
@@ -49,6 +54,8 @@ function filterProjects(projects: InitializedProject[]): InitializedProject[] {
 
 const filteredMyProjects = computed(() => filterProjects(myProjects.value))
 const filteredOtherProjects = computed(() => filterProjects(otherProjects.value))
+
+const totalFilteredCount = computed(() => filteredMyProjects.value.length + filteredOtherProjects.value.length)
 
 const hasActiveFilters = computed(() => !!searchQuery.value || selectedTags.value.length > 0)
 
@@ -81,6 +88,9 @@ function tagFilterStyle(tag: string, checked: boolean) {
 
 <template>
   <el-main>
+    <h1 class="sr-only">
+      {{ $t('page.index.heading') }}
+    </h1>
     <el-container direction="vertical">
       <div :class="initializedProjects.length ? 'hero' : 'search-bar'">
         <LazyProjectsOverviewMap v-if="initializedProjects.length" :projects="initializedProjects" />
@@ -94,16 +104,17 @@ function tagFilterStyle(tag: string, checked: boolean) {
             class="search-input"
           >
             <template #suffix>
-              <el-icon
+              <button
                 v-if="searchQuery"
-                tabindex="0"
+                type="button"
                 class="search-clear"
+                :aria-label="$t('page.index.clearSearch')"
                 @click="searchQuery = ''"
-                @keydown.enter="searchQuery = ''"
-                @keydown.space.prevent="searchQuery = ''"
               >
-                <CircleClose />
-              </el-icon>
+                <el-icon aria-hidden="true">
+                  <CircleClose />
+                </el-icon>
+              </button>
             </template>
           </el-input>
           <div v-if="allTags.length" class="tag-filters">
@@ -118,6 +129,11 @@ function tagFilterStyle(tag: string, checked: boolean) {
             </el-check-tag>
           </div>
         </div>
+      </div>
+
+      <!-- Visually hidden live region for screen reader announcements -->
+      <div v-if="hasActiveFilters" class="sr-only" aria-live="polite" aria-atomic="true">
+        {{ $t('page.index.projectsFound', totalFilteredCount) }}
       </div>
 
       <template v-if="myProjects.length > 0">
@@ -261,10 +277,16 @@ function tagFilterStyle(tag: string, checked: boolean) {
 }
 
 .search-input :deep(.search-clear) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-size: 1.4rem;
   color: var(--el-text-color-placeholder);
   cursor: pointer;
-  outline: none;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
 }
 
 .search-input :deep(.search-clear:hover),
@@ -372,5 +394,18 @@ function tagFilterStyle(tag: string, checked: boolean) {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Visually hidden but accessible to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 </style>

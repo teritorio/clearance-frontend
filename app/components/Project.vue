@@ -54,20 +54,22 @@ const lastUpdateTitle = computed(() => {
               </div>
               <div class="header-stats">
                 <span v-if="lastUpdateCompact" class="stat-badge stat-time" :title="lastUpdateTitle">
-                  <el-icon><Clock /></el-icon>{{ lastUpdateCompact }}
+                  <el-icon aria-hidden="true"><Clock /></el-icon>{{ lastUpdateCompact }}
                 </span>
-                <nuxt-link :to="`/${project.id}/settings`" class="settings-icon" :title="$t('project.settings')">
-                  <el-icon><Setting /></el-icon>
+                <nuxt-link :to="`/${project.id}/settings`" class="settings-icon" :title="$t('project.settings')" :aria-label="$t('project.settings')">
+                  <el-icon aria-hidden="true">
+                    <Setting />
+                  </el-icon>
                 </nuxt-link>
               </div>
             </div>
           </div>
         </div>
-        <nuxt-link :to="`/${project.id}/changes_logs`" class="card-next card-next--pending" :title="project.to_be_validated ? `${$t('project.details')} - ${project.to_be_validated} ${$t('project.toBeValidated')}` : $t('project.details')">
-          <span v-if="project.to_be_validated" class="card-next-count">
+        <nuxt-link :to="`/${project.id}/changes_logs`" class="card-next card-next--pending" :title="project.to_be_validated ? `${$t('project.details')} - ${project.to_be_validated} ${$t('project.toBeValidated')}` : $t('project.details')" :aria-label="project.to_be_validated ? `${$t('project.details')} - ${project.to_be_validated} ${$t('project.toBeValidated')}` : $t('project.details')">
+          <span v-if="project.to_be_validated" class="card-next-count" aria-hidden="true">
             <el-icon><CircleCheck /></el-icon>{{ project.to_be_validated }}
           </span>
-          <el-icon class="card-next-arrow">
+          <el-icon class="card-next-arrow" aria-hidden="true">
             <ArrowRight />
           </el-icon>
         </nuxt-link>

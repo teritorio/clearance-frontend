@@ -23,15 +23,32 @@ export default {
   },
   page: {
     index: {
+      heading: 'Proyectos',
       myProjects: 'Mis proyectos',
       publicProjects: 'Proyectos públicos',
       uninitializedProjects: 'Proyectos no inicializados',
       empty: 'Sin proyecto',
       noResults: 'Sin resultados para tu búsqueda',
       resetSearch: 'Limpiar búsqueda',
+      clearSearch: 'Limpiar búsqueda',
       search: 'Buscar un proyecto…',
       resetFilters: 'Restablecer',
+      projectsFound: '{n} proyecto encontrado | {n} proyectos encontrados',
     },
+    review: {
+      documentTitle: 'Revisión — {project}',
+    },
+    changes_logs: {
+      heading: 'Revisión',
+    },
+    settings: {
+      documentTitle: 'Configuración — {project}',
+      heading: 'Configuración',
+    },
+  },
+  a11y: {
+    changeLanguage: 'Cambiar idioma',
+    currentLanguage: 'Idioma actual: {lang}',
   },
   logs: {
     rapprochements_count: '{n} correspondencias',

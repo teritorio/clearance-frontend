@@ -70,10 +70,26 @@ const lastUpdateTitle = computed(() => {
   }
   return dayjs(dateStr).locale(locale.value).fromNow()
 })
+
+// Set page title dynamically
+const pageTitle = computed(() => {
+  const title = projectDetails.value?.title
+  const projectName = title
+    ? (title[locale.value] || title.en || Object.values(title).find((v) => !!v) || projectSlug)
+    : projectSlug
+  return t('page.settings.documentTitle', { project: projectName })
+})
+
+useHead({
+  title: pageTitle,
+})
 </script>
 
 <template>
   <el-main class="settings-page">
+    <h1 class="sr-only">
+      {{ $t('page.settings.heading') }} — {{ projectDetails ? useI18nHash(projectDetails.title) : projectSlug }}
+    </h1>
     <project-context-bar
       v-if="projectDetails"
       :project="projectDetails"
@@ -84,9 +100,15 @@ const lastUpdateTitle = computed(() => {
     <div v-else class="context-bar-placeholder" />
     <el-tabs class="settings-tabs">
       <el-tab-pane :label="$t('validators.tabProject')">
+        <h2 class="sr-only">
+          {{ $t('validators.tabProject') }}
+        </h2>
         <ProjectInfo v-if="projectDetails" :project="projectDetails" />
       </el-tab-pane>
       <el-tab-pane :label="$t('validators.tabValidators')">
+        <h2 class="sr-only">
+          {{ $t('validators.tabValidators') }}
+        </h2>
         <Validators v-if="validators" :validators="validators" />
       </el-tab-pane>
     </el-tabs>

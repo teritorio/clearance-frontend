@@ -23,15 +23,32 @@ export default {
   },
   page: {
     index: {
+      heading: 'Projects',
       myProjects: 'My projects',
       publicProjects: 'Public projects',
       uninitializedProjects: 'Uninitialized projects',
       empty: 'No project',
       noResults: 'No results for your search',
       resetSearch: 'Clear search',
+      clearSearch: 'Clear search',
       search: 'Search a project…',
       resetFilters: 'Reset',
+      projectsFound: '{n} project found | {n} projects found',
     },
+    review: {
+      documentTitle: 'Review — {project}',
+    },
+    changes_logs: {
+      heading: 'Review',
+    },
+    settings: {
+      documentTitle: 'Settings — {project}',
+      heading: 'Settings',
+    },
+  },
+  a11y: {
+    changeLanguage: 'Change language',
+    currentLanguage: 'Current language: {lang}',
   },
   logs: {
     rapprochements_count: '{n} matches',

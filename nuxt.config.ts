@@ -21,7 +21,6 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'Clearance',
       htmlAttrs: {
         lang: 'en',
       },
@@ -35,7 +34,10 @@ export default defineNuxtConfig({
     },
   },
 
-  css: ['@teritorio/openstreetmap-logical-history-component/style.css'],
+  css: [
+    '@teritorio/openstreetmap-logical-history-component/style.css',
+    '~/assets/css/main.css',
+  ],
 
   runtimeConfig: {
     public: {

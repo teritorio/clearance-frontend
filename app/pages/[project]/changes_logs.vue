@@ -229,7 +229,17 @@ onUnmounted(() => {
 
 const atomUrl = computed(() => `${config.public.api}/projects/${projectSlug}/changes_logs.atom`)
 
+// Set page title dynamically
+const pageTitle = computed(() => {
+  const title = data.value?.project?.title
+  const projectName = title
+    ? (title[locale.value] || title.en || Object.values(title).find((v) => !!v) || projectSlug)
+    : projectSlug
+  return t('page.review.documentTitle', { project: projectName })
+})
+
 useHead({
+  title: pageTitle,
   link: [
     {
       rel: 'alternate',
@@ -367,6 +377,9 @@ function getGroupChangesets(loCha: ClearanceLoChaData, groupIndex: number) {
 
 <template>
   <el-main>
+    <h1 class="sr-only">
+      {{ $t('page.changes_logs.heading') }} — {{ data?.project ? useI18nHash(data.project.title) : projectSlug }}
+    </h1>
     <el-alert v-if="status === 'idle' && !data" :title="$t('logs.no_data')" type="warning" />
     <project-context-bar
       v-if="data"
@@ -386,7 +399,7 @@ function getGroupChangesets(loCha: ClearanceLoChaData, groupIndex: number) {
           />
           <log-filters :lo-chas="data.loChas" />
           <el-button text size="small" @click="showOverview = !showOverview">
-            {{ $t('logs.overview') }}<el-icon class="el-icon--right">
+            {{ $t('logs.overview') }}<el-icon class="el-icon--right" aria-hidden="true">
               <ArrowUp v-if="showOverview" /><ArrowDown v-else />
             </el-icon>
           </el-button>
