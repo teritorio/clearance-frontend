@@ -4533,7 +4533,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sentry/vue@npm:10.49.0, @sentry/vue@npm:^10.44.0":
+"@sentry/vue@npm:10.49.0":
   version: 10.49.0
   resolution: "@sentry/vue@npm:10.49.0"
   dependencies:
@@ -4628,26 +4628,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@teritorio/openstreetmap-logical-history-component@npm:0.8.8":
-  version: 0.8.8
-  resolution: "@teritorio/openstreetmap-logical-history-component@npm:0.8.8"
+"@teritorio/openstreetmap-logical-history-component@npm:0.9.5":
+  version: 0.9.5
+  resolution: "@teritorio/openstreetmap-logical-history-component@npm:0.9.5"
   dependencies:
-    "@sentry/vue": "npm:^10.44.0"
     "@turf/area": "npm:^7.3.4"
     "@turf/bbox": "npm:^7.3.4"
     "@turf/bbox-clip": "npm:^7.3.4"
     "@turf/bbox-polygon": "npm:^7.3.4"
     "@turf/boolean-contains": "npm:^7.3.4"
-    "@turf/boolean-equal": "npm:^7.3.4"
     "@turf/envelope": "npm:^7.3.4"
     "@turf/helpers": "npm:^7.3.4"
-    "@vueuse/components": "npm:^14.2.1"
     diff: "npm:^8.0.3"
-    underscore: "npm:^1.13.8"
   peerDependencies:
     maplibre-gl: ^5.0.0
     vue: ^3.5.13
-  checksum: 10c0/98d8a85e3c09d0fbcf7d6e3e29b4f04ed50ec5baafca37104650e39fb55d82b61c38ae6bc22600e83feed57116f44b8a9eba667b1d2d93b2c66283cf3fd990e7
+  checksum: 10c0/b10b9ba982036d6ae7c07a8ab1dd30830f0ac572d8e99c3184bb89c7dbf1f2b1573e594719609d773d8fddd3f9b462a685f29f4802989ab2579831f9fc299a04
   languageName: node
   linkType: hard
 
@@ -5121,13 +5117,6 @@ __metadata:
   version: 0.0.20
   resolution: "@types/web-bluetooth@npm:0.0.20"
   checksum: 10c0/3a49bd9396506af8f1b047db087aeeea9fe4301b7fad4fe06ae0f6e00d331138caae878fd09e6410658b70b4aaf10e4b191c41c1a5ff72211fe58da290c7d003
-  languageName: node
-  linkType: hard
-
-"@types/web-bluetooth@npm:^0.0.21":
-  version: 0.0.21
-  resolution: "@types/web-bluetooth@npm:0.0.21"
-  checksum: 10c0/5f47c5ec452ca31e6a9b44c8aaa54b66c4f57d4aca00166c45902a3883139580e14b254b774172ff982ba4458cc444b5aa59bb4573c2fd34562cfa599721f8e4
   languageName: node
   linkType: hard
 
@@ -5829,18 +5818,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vueuse/components@npm:^14.2.1":
-  version: 14.2.1
-  resolution: "@vueuse/components@npm:14.2.1"
-  dependencies:
-    "@vueuse/core": "npm:14.2.1"
-    "@vueuse/shared": "npm:14.2.1"
-  peerDependencies:
-    vue: ^3.5.0
-  checksum: 10c0/06ec42ab924b7da883af67087556ddbd48454b02f1ee29b37332cdef3dd55c56835ee0595d2a922904a999797f7998592aa2df722603c30c052a248c6c3ba42a
-  languageName: node
-  linkType: hard
-
 "@vueuse/core@npm:12.0.0":
   version: 12.0.0
   resolution: "@vueuse/core@npm:12.0.0"
@@ -5853,30 +5830,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vueuse/core@npm:14.2.1":
-  version: 14.2.1
-  resolution: "@vueuse/core@npm:14.2.1"
-  dependencies:
-    "@types/web-bluetooth": "npm:^0.0.21"
-    "@vueuse/metadata": "npm:14.2.1"
-    "@vueuse/shared": "npm:14.2.1"
-  peerDependencies:
-    vue: ^3.5.0
-  checksum: 10c0/cd6f01fb074d423bdab324d8f262ff2597d6ce397d6fd139f3fe741e3e4f636b3481456e12b265021bf3626026410df1c3635981c1912648d80581cf066a3bf4
-  languageName: node
-  linkType: hard
-
 "@vueuse/metadata@npm:12.0.0":
   version: 12.0.0
   resolution: "@vueuse/metadata@npm:12.0.0"
   checksum: 10c0/f67a256fef7961883e9921d2369be334015a4a0193987c3082b9b6386e31ed2d90de555b8d9aca63c5dda6cb3cf8df5d9b7842db77488c1ba638437befffca08
-  languageName: node
-  linkType: hard
-
-"@vueuse/metadata@npm:14.2.1":
-  version: 14.2.1
-  resolution: "@vueuse/metadata@npm:14.2.1"
-  checksum: 10c0/f36571b6898876242dd20a621d343caa1804fabeb14cacd89571fedd0d56885066587aa6b0c6f98108d3d26e1876e61913629cbc70e3776949326f312e6ad769
   languageName: node
   linkType: hard
 
@@ -5886,15 +5843,6 @@ __metadata:
   dependencies:
     vue: "npm:^3.5.13"
   checksum: 10c0/7900edc00f636b9cc5fcf96e13ff9e7ec8f4f7efc0960964227cc31a26b3b45123d613a201c6b5d331534b72908b5e754ae2cba4169c5a145255987d3ad7da78
-  languageName: node
-  linkType: hard
-
-"@vueuse/shared@npm:14.2.1":
-  version: 14.2.1
-  resolution: "@vueuse/shared@npm:14.2.1"
-  peerDependencies:
-    vue: ^3.5.0
-  checksum: 10c0/c646b6313ba1092f858dfda13aa84750844661919632346202a2ed9e640febd0898953d2cdaa3e42ea174bea95ad0ba61295ce5bc32a49502f1583f1f3471bd7
   languageName: node
   linkType: hard
 
@@ -13544,7 +13492,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"underscore@npm:^1.13.6, underscore@npm:^1.13.8":
+"underscore@npm:^1.13.6":
   version: 1.13.8
   resolution: "underscore@npm:1.13.8"
   checksum: 10c0/6677688daeda30484823e77c0b89ce4dcf29964a77d5a06f37299c007ab4bb1c66a0ff75e0d274620b62a1fe2a6ba29879f8214533ca611d71a1ae504f2bfc9b
@@ -14380,7 +14328,7 @@ __metadata:
     "@nuxt/test-utils": "npm:^3.19.1"
     "@nuxtjs/i18n": "npm:^10.2.4"
     "@sentry/nuxt": "npm:^10.47.0"
-    "@teritorio/openstreetmap-logical-history-component": "npm:0.8.8"
+    "@teritorio/openstreetmap-logical-history-component": "npm:0.9.5"
     "@turf/bbox": "npm:^7.3.4"
     "@turf/boolean-equal": "npm:^7.3.4"
     "@turf/helpers": "npm:^7.3.4"
